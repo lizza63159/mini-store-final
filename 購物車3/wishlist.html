@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>我的收藏｜迷你商店</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header glass">
+      <div class="header-left">
+        <a class="brand" href="index.html">🪄 Mini Store</a>
+        <nav class="nav">
+          <a href="index.html" class="nav-link">首頁</a>
+          <a href="catalog.html" class="nav-link">全部商品</a>
+          <a href="wishlist.html" class="nav-link is-active">收藏清單</a>
+          <a href="admin.html" class="nav-link">賣家上架</a>
+          <a href="orders.html" class="nav-link">訂單紀錄</a>
+        </nav>
+      </div>
+    </header>
+
+  <main class="container">
+    <h1>❤️ 我的收藏清單</h1>
+    <p class="muted">您心儀的寶貝都在這兒了。</p>
+  
+    <section id="wishlistGrid" class="grid" style="margin-top: 2rem;">
+    </section>
+
+    <div id="wishlistEmpty" class="order-result" hidden style="text-align: center; padding: 3rem;">
+      目前還沒有收藏任何商品喔！<br><br>
+      <a href="catalog.html" class="btn primary">去逛逛吧</a>
+    </div>
+  </main>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+      <p class="copyright">&copy; <span id="year"></span> 迷你商店</p>
+      <p class="disclaimer">
+        本網頁為【計算機概論】課程作業，僅供學習用途進行測試，不作任何商業盈利使用。網頁內使用之商品圖片、描述及商標之著作權皆屬原作者或【蝦皮購物/原來源網站】所有，如有侵權請告知，將立即下架。
+      </p>
+      </div>
+    </footer>
+  </body>
+</html>

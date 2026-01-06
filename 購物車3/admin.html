@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>迷你商店｜賣家上架（Demo）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header glass">
+      <div class="header-left">
+        <a class="brand" href="index.html">🪄 Mini Store</a>
+        <nav class="nav">
+          <a href="index.html" class="nav-link">首頁</a>
+          <a href="catalog.html" class="nav-link">全部商品</a>
+          <a href="wishlist.html" class="nav-link">收藏清單</a> <a href="admin.html" class="nav-link">賣家上架</a>
+          <a href="orders.html" class="nav-link">訂單紀錄</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <a class="nav-link" href="checkout.html">結帳</a>
+        <button id="cartToggle" class="cart-toggle" aria-expanded="false" aria-controls="cartPanel">
+          🛒 購物車 <span id="cartCount" class="badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section>
+        <h1>賣家上架（僅前端模擬）</h1>
+        <p class="muted">＊教學示範：資料存於瀏覽器 localStorage，重新整理後仍存在，但更換裝置或清除瀏覽資料會消失。</p>
+
+        <form id="sellerForm" class="seller-form">
+          <div class="fields">
+            <label>商品名稱<input id="s_title" required></label>
+            <label>售價（TWD）<input id="s_price" type="number" min="0" step="1" required></label>
+            <label>分類
+              <select id="s_cat" required></select>
+            </label>
+            <label>主圖網址<input id="s_img" placeholder="https://..."></label>
+            <label>更多圖片（以逗號分隔 URL）
+              <textarea id="s_imgs" rows="2" placeholder="https://..., https://..."></textarea>
+            </label>
+            <label>商品描述
+              <textarea id="s_desc" rows="3"></textarea>
+            </label>
+          </div>
+          <button class="btn primary" id="s_submit">新增商品</button>
+        </form>
+
+        <h2 style="margin-top:1rem">我上架的商品</h2>
+        <div id="sellerList" class="grid"></div>
+      </section>
+
+      <aside id="cartPanel" class="cart" aria-label="購物車" hidden>
+        <h2>購物車</h2>
+        <ul id="cartItems" class="cart-items"></ul>
+        <div class="cart-footer">
+          <div class="totals"><span>小計：</span><strong id="subtotal">—</strong></div>
+          <div class="totals"><span>運費：</span><strong id="shipping">—</strong></div>
+          <div class="totals grand"><span>合計：</span><strong id="grandTotal">—</strong></div>
+          <a href="checkout.html" class="btn primary" id="goCheckout">前往結帳</a>
+          <button id="clearBtn" class="btn danger">清空購物車</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+      <p class="copyright">&copy; <span id="year"></span> 迷你商店</p>
+      <p class="disclaimer">
+        本網頁為【計算機概論】課程作業，僅供學習用途進行測試，不作任何商業盈利使用。網頁內使用之商品圖片、描述及商標之著作權皆屬原作者或【蝦皮購物/原來源網站】所有，如有侵權請告知，將立即下架。
+      </p>
+      </div>
+    </footer>
+  </body>
+</html>

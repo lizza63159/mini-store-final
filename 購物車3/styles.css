@@ -1,0 +1,407 @@
+/* --- Base / Design Refresh --- */
+*{box-sizing:border-box}
+:root{
+  --bg:#0b1020;
+  --panel:#0e1530;
+  --card:#101935;
+  --ink:#e6ecff;
+  --muted:#b3b9d4;
+  --brand:#7c9cff;
+  --brand-2:#00d4ff;
+  --brand-3:#7af8cc;
+  --danger:#ff6b6b;
+  --border:#20305f;
+  --shadow:0 10px 25px rgba(0,0,0,.35);
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Poppins','Noto Sans TC',system-ui,-apple-system,sans-serif;
+  color:var(--ink);background:linear-gradient(180deg,#0b1020 0%,#0b1326 60%,#0b162b 100%);
+  line-height:1.65; letter-spacing:.2px;
+}
+
+/* --- Header --- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.85rem 1.2rem;border-bottom:1px solid var(--border);
+  background:rgba(13,18,39,.7);backdrop-filter:blur(12px);
+}
+.site-header.glass{box-shadow:var(--shadow)}
+.header-left{display:flex;align-items:center;gap:1rem}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.15rem}
+.nav{display:flex;gap:.5rem;flex-wrap:wrap}
+.nav-link{color:var(--muted);text-decoration:none;padding:.35rem .6rem;border-radius:10px}
+.nav-link:hover,.nav-link.is-active{color:var(--ink);background:rgba(124,156,255,.12)}
+
+.header-right{display:flex;align-items:center;gap:.5rem}
+
+/* --- Banner --- */
+.banner{
+  padding:2.2rem 0;
+  border-bottom:1px solid var(--border);
+  /* 更深、更立體的漸層背景（保持你原本的風格） */
+  background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(124,156,255,.20), transparent 60%),
+    radial-gradient(900px 600px at 20% 80%, rgba(0,212,255,.18), transparent 60%),
+    linear-gradient(180deg, #0b1020 0%, #0b1326 55%, #0b162b 100%);
+}
+.banner-inner{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:1.5rem}
+.banner-copy .banner-cta{display:flex;gap:.6rem;margin-top:.6rem}
+.banner-art{
+  position:relative;
+  height:280px;                 /* 想高一點可調 320-360 */
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  border:1px solid var(--border);
+}
+
+/* 輪播圖片：滿版、淡入淡出 */
+.banner-art img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;             /* 不變形、鋪滿 */
+  opacity:0; transition:opacity .6s ease;
+}
+.banner-art img.is-active{opacity:1}
+
+/* 行動版堆疊 */
+@media (max-width: 900px){
+  .banner-inner{grid-template-columns:1fr}
+  .banner-art{height:220px;margin-top:.6rem}
+}
+
+.section-title{margin:.5rem 0 1rem}
+
+/* --- Layout --- */
+.container{max-width:1100px;margin:0 auto;padding:1.2rem}
+.main-grid{display:grid;grid-template-columns:1fr 360px;gap:1rem}
+@media (max-width: 980px){.main-grid{grid-template-columns:1fr}}
+
+/* --- Category Cards --- */
+.cat-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.cat-card{position:relative;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#0f1833;box-shadow:var(--shadow);transition:transform .15s ease}
+.cat-card:hover{transform:translateY(-3px) scale(1.01)}
+.cat-card img{width:100%;height:150px;object-fit:cover;opacity:.95}
+.cat-card .content{padding:.8rem 1rem}
+.cat-card .content h3{margin:.2rem 0}
+.cat-chip{position:absolute;top:.6rem;left:.6rem;background:rgba(11,16,32,.6);padding:.2rem .5rem;border-radius:999px;border:1px solid var(--border)}
+
+/* --- Product Grid Cards --- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+.card{
+  background:linear-gradient(180deg,#121a39 0%, #0f1833 100%);
+  border:1px solid var(--border);border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .15s ease, box-shadow .15s ease;
+}
+.card:hover{transform:translateY(-3px) scale(1.01)}
+.card img{width:100%;height:180px;object-fit:cover;background:#0b0f22}
+.card .content{padding:.9rem 1rem;display:flex;flex-direction:column;gap:.5rem}
+.price{font-weight:800}
+.sku{font-size:.85rem;color:var(--muted)}
+.card a.title-link{color:var(--ink);text-decoration:none}
+.card a.title-link:hover{text-decoration:underline}
+.btn{border:1px solid var(--border);background:#0c1430;border-radius:12px;padding:.55rem .85rem;cursor:pointer;color:var(--ink)}
+.btn:hover{background:#0f183a}
+.btn.primary{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#031034;border-color:transparent;font-weight:700}
+.btn.primary:disabled{opacity:.6;cursor:not-allowed}
+.btn.danger{border-color:var(--danger);color:#ffd7d7;background:#190d12}
+.qty{display:flex;align-items:center;gap:.35rem}
+.qty input{width:64px;padding:.4rem;border:1px solid var(--border);border-radius:10px;background:#0b1326;color:var(--ink)}
+
+/* --- Tabs / search --- */
+.catalog-top{display:flex;gap:.5rem;align-items:center;justify-content:space-between;margin:.25rem 0 1rem}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap}
+.tab{padding:.35rem .75rem;border:1px solid var(--border);border-radius:999px;background:#0f183a;color:var(--muted);text-decoration:none}
+.tab.is-active{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#031034;border-color:transparent;font-weight:700}
+.searchbar input{padding:.5rem .7rem;border:1px solid var(--border);background:#0b1326;border-radius:10px;color:var(--ink);min-width:240px}
+
+/* --- Cart --- */
+.cart{
+  position:sticky;top:1rem;background:#0f162f;border:1px solid var(--border);
+  border-radius:16px;padding:1rem;max-width:420px;margin:.5rem 0;box-shadow:var(--shadow)
+}
+.cart-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.75rem;max-height:50vh;overflow:auto}
+.cart-item{display:grid;grid-template-columns:56px 1fr auto;gap:.5rem;align-items:center;border-bottom:1px dashed var(--border);padding-bottom:.5rem}
+.cart-item:last-child{border-bottom:none}
+.cart-thumb{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.item-title{font-weight:700}
+.item-meta{font-size:.9rem;color:var(--muted)}
+.item-actions{display:flex;gap:.25rem;align-items:center}
+.totals{display:flex;justify-content:space-between;margin-top:.25rem;color:var(--ink)}
+.totals.grand{font-size:1.1rem;font-weight:800}
+.badge{display:inline-block;min-width:1.35em;padding:0 .4em;text-align:center;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#031034;font-weight:800}
+
+/* --- Cart Toggle --- */
+.cart-toggle{margin-left:auto;border:1px solid var(--border);background:#0f183a;border-radius:999px;padding:.4rem .8rem;cursor:pointer;color:var(--ink)}
+.cart-toggle:hover{background:#0c1430}
+
+/* --- Footer (皇上專用深色版) --- */
+.site-footer {
+  border-top: 1px solid var(--border); /* 使用原本的深藍邊框 */
+  background: var(--panel);            /* 使用原本的深色背景 */
+  padding: 2rem 1rem;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.copyright {
+  font-size: 0.95rem;
+  color: var(--ink);     /* 使用原本的亮白文字色 */
+  margin: 0;
+  font-weight: 600;
+}
+
+.disclaimer {
+  font-size: 0.75rem;    /* 12px 左右，夠小 */
+  color: var(--muted);   /* 使用原本的灰藍文字色，低調 */
+  line-height: 1.6;
+  opacity: 0.6;          /* 稍微透明，讓它更不搶眼 */
+}
+
+/* --- Product Detail --- */
+.breadcrumb{color:var(--muted);display:flex;gap:.5rem;align-items:center;margin:1rem 0}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline;color:var(--ink)}
+
+.product-layout{
+  display:grid;
+  grid-template-columns: 1fr;   /* 改為單欄，整頁內容置中 */
+  gap:1rem;
+  place-items: center;          /* 讓格子裡的元素水平置中 */
+}
+@media (max-width:980px){
+  .product-layout{ grid-template-columns: 1fr; }
+}
+
+.product-detail{
+  display:grid;
+  grid-template-columns: 2fr 1fr;   /* 左 2/3 圖片，右 1/3 描述 */
+  align-items:start;
+  gap:1.5rem;
+  max-width:1200px;                 /* 商品內容整體寬度 */
+  margin:0 auto;
+  background:linear-gradient(180deg,#121a39 0%, #0f1833 100%);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:1.5rem;
+  box-shadow:var(--shadow);
+}
+@media (max-width:900px){
+  .product-detail{ grid-template-columns:1fr; text-align:center; }
+}
+
+
+.gallery{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:.75rem;
+  place-items: center;              /* 圖片容器置中 */
+}
+
+.gallery .hero-img{
+  width:100%;
+  height:auto;
+  max-height:600px;           /* 限制高度避免太長，可調整 */
+  object-fit:contain;          /* 保持比例不變形 */
+  border-radius:14px;
+  background:#0b0f22;
+}
+
+
+
+.p-info{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+
+
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.thumbs img{width:100%;height:64px;object-fit:cover;border-radius:10px;cursor:pointer;opacity:.85;border:1px solid transparent}
+.thumbs img:is(:hover,.is-active){opacity:1;border-color:var(--brand)}
+
+/* --- .p-info h1{margin:.2rem 0;font-size:clamp(1.4rem,2.8vw,2rem)}--- */
+.p-price{font-size:1.25rem;font-weight:800}
+.p-meta{color:var(--muted);font-size:.95rem}
+.p-desc{margin:.6rem 0 1rem 0;color:#d7defa}
+.stack{display:flex;flex-direction:column;gap:.6rem}
+
+/* --- Forms --- */
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.6rem 1rem;margin:.5rem 0 1rem}
+input,select,textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--border);border-radius:10px;background:#0b1326;color:var(--ink)}
+.muted{color:var(--muted)}
+.order-result{background:#0f1833;border:1px solid var(--border);border-radius:14px;padding:1rem;margin-top:1rem}
+.success{background:linear-gradient(90deg,var(--brand-3),var(--brand-2));color:#031034;padding:.4rem .6rem;border-radius:10px;font-weight:800;display:inline-block}
+
+/* --- 成功彈窗樣式 --- */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, var(--brand-3), var(--brand-2));
+  color: #031034;
+  padding: .8rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 800;
+  box-shadow: var(--shadow);
+  z-index: 9999;
+  animation: toast-in 0.3s ease-out forwards;
+}
+
+@keyframes toast-in {
+  from { transform: translate(-50%, 20px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+.toast.fade-out {
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+/* --- 愛心收藏按鈕樣式 --- */
+.wish-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(14, 21, 48, 0.6);
+  backdrop-filter: blur(5px);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+  font-size: 1.2rem;
+}
+
+.wish-btn:hover {
+  transform: scale(1.1);
+  background: rgba(14, 21, 48, 0.9);
+}
+
+.wish-btn.is-active {
+  color: #ff6b6b; /* 愛心變紅 */
+  border-color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+}
+
+/* === 🛒 購物車懸浮視窗 (Shopee 風格修復版) === */
+
+/* 1. 將購物車改為「固定定位」，浮在視窗最上層 */
+#cartPanel {
+  position: fixed;       /* 關鍵：浮動定位，不佔用頁面空間 */
+  top: 70px;            /* 距離頂部 Header 的高度 */
+  right: 20px;          /* 靠右邊 20px */
+  width: 360px;         /* 設定小視窗寬度 */
+  max-height: 80vh;     /* 限制最大高度，東西太多可捲動 */
+  z-index: 9999;        /* 確保浮在所有內容最上面 */
+  
+  /* 視覺美化 (深色玻璃質感) */
+  background: rgba(15, 22, 47, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6); /* 強烈的浮起陰影 */
+  border-radius: 12px;
+  
+  /* 內部排版 */
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+/* 2. 讓內部的商品列表可以捲動 */
+#cartPanel .cart-items {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 100px; /* 避免沒商品時縮太小 */
+  margin-bottom: 1rem;
+}
+
+/* 3. 重要！確保在「結帳頁」或「目錄頁」保持原樣，不要變成懸浮視窗 */
+/* 只要父層有 .main-grid (像 checkout.html)，就還原成原本的側邊欄 */
+.main-grid #cartPanel {
+  position: sticky;
+  top: 1rem;
+  right: auto;
+  width: auto;
+  max-height: none;
+  z-index: 10;
+  box-shadow: var(--shadow);
+  background: #0f162f;
+  backdrop-filter: none;
+}
+
+/* 4. 隱藏狀態 */
+#cartPanel[hidden] {
+  display: none !important;
+}
+
+/* --- 首頁分類卡片修正 (文字置中+白色) --- */
+.cat-card {
+  text-decoration: none; /* 去除連結底線 */
+}
+
+.cat-card .content {
+  text-align: center;    /* 讓文字水平置中 */
+  width: 100%;           /* 確保容器佔滿寬度 */
+}
+
+.cat-card .content h3 {
+  color: #ffffff;        /* 強制將字體改為純白色 */
+  margin: 0.5rem 0;      /* 調整一點上下間距 */
+  font-weight: 600;      /* 稍微加粗更清楚 */
+  letter-spacing: 1px;   /* 增加字距，更有質感 */
+}
+
+/* --- 圖片輪播箭頭樣式 --- */
+.gallery-main {
+  position: relative; /* 關鍵：讓裡面的絕對定位箭頭以這裡為基準 */
+  width: 100%;
+  display: flex;
+  justify_content: center;
+}
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%); /* 垂直置中 */
+  background: rgba(0, 0, 0, 0.3); /* 半透明黑色背景 */
+  color: white;
+  border: none;
+  font-size: 2rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  z-index: 10; /* 確保浮在圖片上面 */
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  user-select: none; /* 防止連點時選取到文字 */
+}
+
+.nav-arrow:hover {
+  background: rgba(0, 0, 0, 0.7); /* 滑鼠碰到變深 */
+  transform: translateY(-50%) scale(1.1); /* 稍微放大 */
+}
+
+.nav-arrow.prev { left: 10px; }  /* 左邊箭頭位置 */
+.nav-arrow.next { right: 10px; } /* 右邊箭頭位置 */
+
+/* 如果只有一張圖，隱藏箭頭 (JS 會控制這個 class) */
+.nav-arrow.hidden { display: none; }
